@@ -1,14 +1,12 @@
-// import FormPost from "@/components/form-post";
-// import SubmitButton from "@/components/submit-button";
-// import { Input } from "@/components/ui/input";
-// import { Item, ItemContent, ItemTitle } from "@/components/ui/item";
+import { Example, Wrapper } from "@/components/wrapper/wrapper";
+// import Posts from "@/components/posts";
 // import { Label } from "@/components/ui/label";
-// import { Example, Wrapper } from "@/components/wrapper/wrapper";
-// import { createPost, getPosts } from "@/lib/data";
+// import { Input } from "@/components/ui/input";
+// import SubmitButton from "@/components/submit-button";
+import { Item, ItemContent, ItemTitle } from "@/components/ui/item";
+import { getPosts } from "@/lib/data";
 // import { revalidatePath } from "next/cache";
-
-import { Wrapper } from "@/components/wrapper/wrapper";
-import Posts from "@/components/posts";
+import FormPost from "@/components/form-post";
 
 export default function Page() {
   // async function createPostFromForm(formData: FormData) {
@@ -26,16 +24,16 @@ export default function Page() {
   //   revalidatePath("/");
   // }
 
-  // const posts = getPosts();
+  const posts = getPosts();
 
   return (
     <Wrapper>
-      <Posts />
-      {/* <Example className="items-center">
+      {/* <Posts /> */}
+      <Example className="items-center">
         <section className="space-y-5">
           <h1>A Simple Post Feature: Exploring Mutations</h1>
 
-          <form action={createPostFromForm}>
+          {/* <form action={createPostFromForm}>
             <div className="flex flex-col gap-3">
               <div className="grid gap-2">
                 <Label htmlFor="title">Title</Label>
@@ -43,10 +41,9 @@ export default function Page() {
               </div>
               <SubmitButton />
             </div>
-          </form>
+          </form> */}
           <FormPost />
 
-         
           <div className="flex w-full flex-col gap-6">
             {posts.map((post) => (
               <Item key={post.id} variant="outline">
@@ -56,17 +53,8 @@ export default function Page() {
               </Item>
             ))}
           </div>
-
-          {isLoading && (
-            <div className="flex items-center gap-4">
-              <div className="space-y-2">
-                <Skeleton className="h-4 w-[250px]" />
-                <Skeleton className="h-4 w-[200px]" />
-              </div>
-            </div>
-          )}
         </section>
-      </Example> */}
+      </Example>
     </Wrapper>
   );
 }

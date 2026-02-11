@@ -21,12 +21,10 @@ const initialState: InitialStateProps = {
 };
 
 export default function FormPost() {
-  const [state, formAction, pending] = React.useActionState(
+  const [state, formAction, isPending] = React.useActionState(
     createPostAction,
     initialState,
   );
-
-  // console.log(state);
 
   return (
     <form action={formAction}>
@@ -38,7 +36,7 @@ export default function FormPost() {
             name="title"
             id="title"
             required
-            disabled={pending}
+            disabled={isPending}
           />
         </div>
         {state.fieldErrors.title && (
